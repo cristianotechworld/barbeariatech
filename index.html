@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleMaster - Sistema de Agendamento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2b2d42;
+            --secondary: #8d99ae;
+            --accent: #ef233c;
+            --light: #edf2f4;
+            --dark: #1a1c28;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: var(--radius);
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(43, 45, 66, 0.2);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .service-item {
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .service-item:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .service-item.selected {
+            background: var(--primary);
+            color: white;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .calendar-header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            padding: 5px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .calendar-date {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calendar-date:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .calendar-date.selected {
+            background: var(--primary);
+            color: white;
+        }
+
+        .calendar-date.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .calendar-date.disabled:hover {
+            background: transparent;
+            color: #ccc;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .time-slot {
+            padding: 10px;
+            text-align: center;
+            background: var(--light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .time-slot:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .time-slot.selected {
+            background: var(--primary);
+            color: white;
+        }
+
+        .time-slot.disabled {
+            background: #f8f9fa;
+            color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .time-slot.disabled:hover {
+            background: #f8f9fa;
+            color: #ccc;
+        }
+
+        .appointment-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .appointment-item {
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+            background: var(--light);
+            margin-bottom: 10px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .appointment-item:hover {
+            transform: translateX(5px);
+        }
+
+        .appointment-item h3 {
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .appointment-item p {
+            margin-bottom: 3px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-confirmed {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .status-pending {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .status-canceled {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: var(--secondary);
+            background: var(--light);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 100%;
+            box-shadow: var(--shadow);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close:hover {
+            color: var(--accent);
+        }
+
+        /* Responsividade para mobile */
+        @media (max-width: 480px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            background: var(--success);
+            color: white;
+            box-shadow: var(--shadow);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: var(--radius) var(--radius) 0 0;
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-cut"></i>
+                <h1>StyleMaster</h1>
+            </div>
+            <nav>
+                <a href="#" class="active"><i class="fas fa-home"></i> Início</a>
+                <a href="#"><i class="fas fa-calendar"></i> Agendamentos</a>
+                <a href="#"><i class="fas fa-user"></i> Perfil</a>
+                <a href="#"><i class="fas fa-sign-out-alt"></i> Sair</a>
+            </nav>
+        </header>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="agendamento">Novo Agendamento</div>
+            <div class="tab" data-tab="historico">Histórico</div>
+            <div class="tab" data-tab="servicos">Serviços</div>
+        </div>
+
+        <div class="tab-content active" id="agendamento">
+            <div class="main-content">
+                <div class="card">
+                    <h2><i class="fas fa-calendar-plus"></i> Novo Agendamento</h2>
+                    
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" class="form-control" placeholder="Digite seu nome" value="João Silva">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Telefone</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="(11) 99999-9999" value="(11) 98765-4321">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Serviços</label>
+                        <div class="services-grid">
+                            <div class="service-item selected" data-price="30">
+                                <div>Corte de Cabelo</div>
+                                <small>R$ 30,00</small>
+                            </div>
+                            <div class="service-item" data-price="20">
+                                <div>Barba</div>
+                                <small>R$ 20,00</small>
+                            </div>
+                            <div class="service-item" data-price="45">
+                                <div>Combo</div>
+                                <small>R$ 45,00</small>
+                            </div>
+                            <div class="service-item" data-price="15">
+                                <div>Sobrancelha</div>
+                                <small>R$ 15,00</small>
+                            </div>
+                            <div class="service-item" data-price="50">
+                                <div>Pigmentação</div>
+                                <small>R$ 50,00</small>
+                            </div>
+                            <div class="service-item" data-price="35">
+                                <div>Massagem</div>
+                                <small>R$ 35,00</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Barbeiro</label>
+                        <select class="form-control" id="barbeiro">
+                            <option value="1">João Silva</option>
+                            <option value="2">Carlos Oliveira</option>
+                            <option value="3">Marcos Santos</option>
+                            <option value="4">Ricardo Pereira</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Data</label>
+                        <div class="calendar">
+                            <div class="calendar-header">
+                                <button class="btn" id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                                <span id="current-month">Setembro 2023</span>
+                                <button class="btn" id="next-month"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="calendar-day">Dom</div>
+                            <div class="calendar-day">Seg</div>
+                            <div class="calendar-day">Ter</div>
+                            <div class="calendar-day">Qua</div>
+                            <div class="calendar-day">Qui</div>
+                            <div class="calendar-day">Sex</div>
+                            <div class="calendar-day">Sáb</div>
+                            
+                            <!-- Dias do calendário serão preenchidos via JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Horário</label>
+                        <div class="time-slots" id="time-slots">
+                            <!-- Horários serão preenchidos via JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="observations">Observações</label>
+                        <textarea id="observations" class="form-control" placeholder="Alguma observação especial..." rows="2"></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block" id="agendar-btn">
+                        <i class="fas fa-calendar-check"></i> Agendar Horário
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-list"></i> Meus Agendamentos</h2>
+                    
+                    <ul class="appointment-list" id="appointment-list">
+                        <!-- Agendamentos serão preenchidos via JavaScript -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="historico">
+            <div class="card">
+                <h2><i class="fas fa-history"></i> Histórico de Agendamentos</h2>
+                <ul class="appointment-list" id="history-list">
+                    <!-- Histórico será preenchido via JavaScript -->
+                </ul>
+            </div>
+        </div>
+
+        <div class="tab-content" id="servicos">
+            <div class="card">
+                <h2><i class="fas fa-concierge-bell"></i> Nossos Serviços</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <h3>Corte de Cabelo</h3>
+                        <p>R$ 30,00</p>
+                        <small>Duração: 30min</small>
+                    </div>
+                    <div class="service-item">
+                        <h3>Barba</h3>
+                        <p>R$ 20,00</p>
+                        <small>Duração: 20min</small>
+                    </div>
+                    <div class="service-item">
+                        <h3>Combo (Corte + Barba)</h3>
+                        <p>R$ 45,00</p>
+                        <small>Duração: 50min</small>
+                    </div>
+                    <div class="service-item">
+                        <h3>Sobrancelha</h3>
+                        <p>R$ 15,00</p>
+                        <small>Duração: 15min</small>
+                    </div>
+                    <div class="service-item">
+                        <h3>Pigmentação</h3>
+                        <p>R$ 50,00</p>
+                        <small>Duração: 40min</small>
+                    </div>
+                    <div class="service-item">
+                        <h3>Massagem</h3>
+                        <p>R$ 35,00</p>
+                        <small>Duração: 30min</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>StyleMaster &copy; 2023 - Sistema de Agendamento para Barbearia</p>
+            <p>Tel: (11) 3456-7890 | contato@stylemaster.com.br</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="confirmation-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirmar Agendamento</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div id="modal-body">
+                <!-- Conteúdo do modal será preenchido via JavaScript -->
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-danger" id="cancel-modal" style="flex: 1;">Cancelar</button>
+                <button class="btn btn-success" id="confirm-modal" style="flex: 1;">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Dados simulados
+        const barbeiros = [
+            { id: 1, nome: "João Silva", especialidades: [1, 2, 3] },
+            { id: 2, nome: "Carlos Oliveira", especialidades: [1, 4, 5] },
+            { id: 3, nome: "Marcos Santos", especialidades: [2, 3, 6] },
+            { id: 4, nome: "Ricardo Pereira", especialidades: [1, 5, 6] }
+        ];
+
+        const servicos = [
+            { id: 1, nome: "Corte de Cabelo", preco: 30, duracao: 30 },
+            { id: 2, nome: "Barba", preco: 20, duracao: 20 },
+            { id: 3, nome: "Combo", preco: 45, duracao: 50 },
+            { id: 4, nome: "Sobrancelha", preco: 15, duracao: 15 },
+            { id: 5, nome: "Pigmentação", preco: 50, duracao: 40 },
+            { id: 6, nome: "Massagem", preco: 35, duracao: 30 }
+        ];
+
+        let agendamentos = [
+            { id: 1, cliente: "João Silva", servico: "Corte de Cabelo + Barba", barbeiro: "João Silva", data: "05/09/2023", horario: "17:00", status: "confirmed" },
+            { id: 2, cliente: "João Silva", servico: "Corte de Cabelo", barbeiro: "Carlos Oliveira", data: "12/09/2023", horario: "10:00", status: "pending" },
+            { id: 3, cliente: "João Silva", servico: "Completo", barbeiro: "Marcos Santos", data: "19/09/2023", horario: "14:00", status: "confirmed" }
+        ];
+
+        let historico = [
+            { id: 1, cliente: "João Silva", servico: "Corte de Cabelo", barbeiro: "Ricardo Pereira", data: "15/08/2023", horario: "10:00", status: "completed" },
+            { id: 2, cliente: "João Silva", servico: "Barba", barbeiro: "João Silva", data: "22/08/2023", horario: "16:00", status: "completed" },
+            { id: 3, cliente: "João Silva", servico: "Combo", barbeiro: "Carlos Oliveira", data: "29/08/2023", horario: "11:00", status: "completed" }
+        ];
+
+        // Estado da aplicação
+        let currentDate = new Date();
+        let selectedDate = null;
+        let selectedTime = null;
+        let selectedService = servicos[0];
+
+        // Elementos DOM
+        const calendarElement = document.querySelector('.calendar');
+        const monthElement = document.getElementById('current-month');
+        const timeSlotsElement = document.getElementById('time-slots');
+        const appointmentListElement = document.getElementById('appointment-list');
+        const historyListElement = document.getElementById('history-list');
+        const modal = document.getElementById('confirmation-modal');
+        const notification = document.getElementById('notification');
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCalendar();
+            renderTimeSlots();
+            renderAppointments();
+            renderHistory();
+            setupEventListeners();
+        });
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Navegação do calendário
+            document.getElementById('prev-month').addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar();
+            });
+
+            document.getElementById('next-month').addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar();
+            });
+
+            // Seleção de serviços
+            document.querySelectorAll('.service-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    document.querySelectorAll('.service-item').forEach(i => i.classList.remove('selected'));
+                    this.classList.add('selected');
+                    const price = this.getAttribute('data-price');
+                    selectedService = servicos.find(s => s.preco == price);
+                });
+            });
+
+            // Botão de agendar
+            document.getElementById('agendar-btn').addEventListener('click', showConfirmationModal);
+
+            // Modal
+            document.querySelector('.close').addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            document.getElementById('cancel-modal').addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            document.getElementById('confirm-modal').addEventListener('click', confirmAppointment);
+
+            // Tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    document.getElementById(this.getAttribute('data-tab')).classList.add('active');
+                });
+            });
+        }
+
+        // Renderizar calendário
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            monthElement.textContent = `${getMonthName(month)} ${year}`;
+            
+            // Limpar calendário (exceto cabeçalho)
+            while (calendarElement.children.length > 7) {
+                calendarElement.removeChild(calendarElement.lastChild);
+            }
+            
+            // Primeiro dia do mês
+            const firstDay = new Date(year, month, 1);
+            // Último dia do mês
+            const lastDay = new Date(year, month + 1, 0);
+            // Dia da semana do primeiro dia (0 = Domingo, 1 = Segunda, etc.)
+            const firstDayIndex = firstDay.getDay();
+            
+            // Dias do mês anterior
+            const prevMonthLastDay = new Date(year, month, 0).getDate();
+            for (let i = firstDayIndex - 1; i >= 0; i--) {
+                const dateElement = document.createElement('div');
+                dateElement.classList.add('calendar-date', 'disabled');
+                dateElement.textContent = prevMonthLastDay - i;
+                calendarElement.appendChild(dateElement);
+            }
+            
+            // Dias do mês atual
+            const today = new Date();
+            for (let i = 1; i <= lastDay.getDate(); i++) {
+                const dateElement = document.createElement('div');
+                dateElement.classList.add('calendar-date');
+                dateElement.textContent = i;
+                
+                // Verificar se é hoje
+                if (today.getDate() === i && today.getMonth() === month && today.getFullYear() === year) {
+                    dateElement.style.fontWeight = 'bold';
+                    dateElement.style.border = `2px solid var(--accent)`;
+                }
+                
+                // Verificar se é passado
+                const date = new Date(year, month, i);
+                if (date < new Date(today.getFullYear(), today.getMonth(), today.getDate())) {
+                    dateElement.classList.add('disabled');
+                } else {
+                    dateElement.addEventListener('click', function() {
+                        document.querySelectorAll('.calendar-date').forEach(d => d.classList.remove('selected'));
+                        this.classList.add('selected');
+                        selectedDate = new Date(year, month, i);
+                        renderTimeSlots();
+                    });
+                }
+                
+                calendarElement.appendChild(dateElement);
+            }
+            
+            // Preencher com dias do próximo mês para completar a grid
+            const totalCells = 42; // 6 semanas * 7 dias
+            const daysInCalendar = firstDayIndex + lastDay.getDate();
+            const nextMonthDays = totalCells - daysInCalendar;
+            
+            for (let i = 1; i <= nextMonthDays; i++) {
+                const dateElement = document.createElement('div');
+                dateElement.classList.add('calendar-date', 'disabled');
+                dateElement.textContent = i;
+                calendarElement.appendChild(dateElement);
+            }
+        }
+
+        // Renderizar horários disponíveis
+        function renderTimeSlots() {
+            timeSlotsElement.innerHTML = '';
+            
+            if (!selectedDate) {
+                const message = document.createElement('div');
+                message.textContent = 'Selecione uma data primeiro';
+                message.style.gridColumn = '1 / -1';
+                message.style.textAlign = 'center';
+                message.style.padding = '20px';
+                message.style.color = 'var(--secondary)';
+                timeSlotsElement.appendChild(message);
+                return;
+            }
+            
+            const hours = [8, 9, 10, 11, 13, 14, 15, 16, 17, 18];
+            
+            hours.forEach(hour => {
+                const timeSlot = document.createElement('div');
+                timeSlot.classList.add('time-slot');
+                timeSlot.textContent = `${hour}:00`;
+                
+                // Simular alguns horários ocupados
+                if (Math.random() < 0.3) {
+                    timeSlot.classList.add('disabled');
+                } else {
+                    timeSlot.addEventListener('click', function() {
+                        document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+                        this.classList.add('selected');
+                        selectedTime = `${hour}:00`;
+                    });
+                }
+                
+                timeSlotsElement.appendChild(timeSlot);
+            });
+        }
+
+        // Renderizar agendamentos
+        function renderAppointments() {
+            appointmentListElement.innerHTML = '';
+            
+            if (agendamentos.length === 0) {
+                appointmentListElement.innerHTML = '<p style="text-align: center; padding: 20px; color: var(--secondary);">Nenhum agendamento encontrado</p>';
+                return;
+            }
+            
+            agendamentos.forEach(agendamento => {
+                const item = document.createElement('li');
+                item.classList.add('appointment-item');
+                
+                let statusClass, statusText;
+                switch (agendamento.status) {
+                    case 'confirmed':
+                        statusClass = 'status-confirmed';
+                        statusText = 'Confirmado';
+                        break;
+                    case 'pending':
+                        statusClass = 'status-pending';
+                        statusText = 'Pendente';
+                        break;
+                    case 'canceled':
+                        statusClass = 'status-canceled';
+                        statusText = 'Cancelado';
+                        break;
+                    default:
+                        statusClass = 'status-pending';
+                        statusText = 'Pendente';
+                }
+                
+                item.innerHTML = `
+                    <h3>
+                        ${agendamento.servico}
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                    </h3>
+                    <p><i class="fas fa-user"></i> ${agendamento.barbeiro}</p>
+                    <p><i class="fas fa-calendar"></i> ${agendamento.data} - ${agendamento.horario}</p>
+                    <div style="margin-top: 10px;">
+                        <button class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                `;
+                
+                appointmentListElement.appendChild(item);
+            });
+        }
+
+        // Renderizar histórico
+        function renderHistory() {
+            historyListElement.innerHTML = '';
+            
+            if (historico.length === 0) {
+                historyListElement.innerHTML = '<p style="text-align: center; padding: 20px; color: var(--secondary);">Nenhum histórico encontrado</p>';
+                return;
+            }
+            
+            historico.forEach(agendamento => {
+                const item = document.createElement('li');
+                item.classList.add('appointment-item');
+                
+                item.innerHTML = `
+                    <h3>${agendamento.servico}</h3>
+                    <p><i class="fas fa-user"></i> ${agendamento.barbeiro}</p>
+                    <p><i class="fas fa-calendar"></i> ${agendamento.data} - ${agendamento.horario}</p>
+                    <p><i class="fas fa-check-circle" style="color: var(--success);"></i> Concluído</p>
+                `;
+                
+                historyListElement.appendChild(item);
+            });
+        }
+
+        // Mostrar modal de confirmação
+        function showConfirmationModal() {
+            if (!selectedDate || !selectedTime || !selectedService) {
+                showNotification('Por favor, preencha todos os campos', true);
+                return;
+            }
+            
+            const barbeiroSelect = document.getElementById('barbeiro');
+            const barbeiro = barbeiros.find(b => b.id == barbeiroSelect.value);
+            
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <p><strong>Serviço:</strong> ${selectedService.nome}</p>
+                <p><strong>Barbeiro:</strong> ${barbeiro.nome}</p>
+                <p><strong>Data:</strong> ${formatDate(selectedDate)}</p>
+                <p><strong>Horário:</strong> ${selectedTime}</p>
+                <p><strong>Preço:</strong> R$ ${selectedService.preco.toFixed(2)}</p>
+                <p><strong>Duração:</strong> ${selectedService.duracao} minutos</p>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        // Confirmar agendamento
+        function confirmAppointment() {
+            const barbeiroSelect = document.getElementById('barbeiro');
+            const barbeiro = barbeiros.find(b => b.id == barbeiroSelect.value);
+            
+            const novoAgendamento = {
+                id: agendamentos.length + 1,
+                cliente: document.getElementById('name').value,
+                servico: selectedService.nome,
+                barbeiro: barbeiro.nome,
+                data: formatDate(selectedDate),
+                horario: selectedTime,
+                status: 'pending'
+            };
+            
+            agendamentos.push(novoAgendamento);
+            renderAppointments();
+            
+            modal.style.display = 'none';
+            showNotification('Agendamento realizado com sucesso!');
+            
+            // Resetar seleções
+            selectedDate = null;
+            selectedTime = null;
+            document.querySelectorAll('.calendar-date').forEach(d => d.classList.remove('selected'));
+            document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+            renderTimeSlots();
+        }
+
+        // Mostrar notificação
+        function showNotification(message, isError = false) {
+            notification.textContent = message;
+            notification.classList.remove('error');
+            
+            if (isError) {
+                notification.classList.add('error');
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Funções auxiliares
+        function getMonthName(monthIndex) {
+            const months = [
+                'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+                'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+            ];
+            return months[monthIndex];
+        }
+
+        function formatDate(date) {
+            const day = date.getDate().toString().padStart(2, '0');
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const year = date.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+    </script>
+</body>
+</html>
